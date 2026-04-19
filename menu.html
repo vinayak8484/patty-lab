@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - THE PATTY LAB</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0d0d0d;
+            color: #f0f0f0;
+            font-family: 'Inter', sans-serif;
+            font-weight: 400;
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(13, 13, 13, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 107, 53, 0.2);
+        }
+
+        .logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #FF6B35;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px rgba(255, 107, 53, 0.5);
+        }
+
+        .logo-tagline {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.65rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+            color: #FFBE0B;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #f0f0f0;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .nav-links a:hover {
+            color: #FF6B35;
+        }
+
+        .lang-toggle {
+            background-color: #FF6B35;
+            color: #0d0d0d;
+            border: none;
+            padding: 0.5rem 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background-color 0.3s ease;
+            font-size: 0.85rem;
+        }
+
+        .lang-toggle:hover {
+            background-color: #FFBE0B;
+        }
+
+        /* Page Container */
+        .menu-container {
+            margin-top: 80px;
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .page-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 4rem;
+            color: #FF6B35;
+            text-transform: uppercase;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+            text-shadow: 0 0 15px rgba(255, 107, 53, 0.5);
+        }
+
+        .page-subtitle {
+            text-align: center;
+            color: #FFBE0B;
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+            letter-spacing: 1px;
+        }
+
+        /* Menu Tabs */
+        .menu-tabs {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+            border-bottom: 2px solid rgba(255, 107, 53, 0.3);
+            padding-bottom: 2rem;
+        }
+
+        .tab-button {
+            padding: 0.8rem 1.5rem;
+            background-color: transparent;
+            color: #d0d0d0;
+            border: 2px solid #d0d0d0;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 4px;
+        }
+
+        .tab-button:hover {
+            color: #FF6B35;
+            border-color: #FF6B35;
+        }
+
+        .tab-button.active {
+            background-color: #FF6B35;
+            color: #0d0d0d;
+            border-color: #FF6B35;
+            box-shadow: 0 0 20px rgba(255, 107, 53, 0.5);
+        }
+
+        /* Menu Content */
+        .menu-content {
+            display: none;
+        }
+
+        .menu-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-item {
+            background-color: #1a1a1a;
+            padding: 1.5rem;
+            border-left: 4px solid #FF6B35;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(255, 107, 53, 0.3);
+            border-left-color: #FFBE0B;
+        }
+
+        .item-name {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.3rem;
+            color: #FF6B35;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+
+        .item-description {
+            font-size: 0.9rem;
+            color: #d0d0d0;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .item-price {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            color: #FFBE0B;
+            font-weight: 700;
+        }
+
+        /* Section Headers */
+        .section-header {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.8rem;
+            color: #FF6B35;
+            text-transform: uppercase;
+            margin-top: 2rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid rgba(255, 107, 53, 0.3);
+            letter-spacing: 1px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #000000;
+            padding: 3rem 2rem;
+            border-top: 2px solid #FF6B35;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            color: #FF6B35;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .footer-section p {
+            font-size: 0.9rem;
+            color: #b0b0b0;
+            line-height: 1.8;
+        }
+
+        .footer-section a {
+            color: #FF6B35;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #FFBE0B;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 107, 53, 0.2);
+            padding-top: 2rem;
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        /* Floating WhatsApp Button */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            background-color: #25D366;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.8rem;
+            color: white;
+            text-decoration: none;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.6);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .menu-tabs {
+                gap: 0.5rem;
+            }
+
+            .tab-button {
+                padding: 0.6rem 1rem;
+                font-size: 0.85rem;
+            }
+
+            .menu-items {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.8rem;
+            }
+
+            .logo {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div>
+            <div class="logo">THE PATTY LAB</div>
+            <div class="logo-tagline" data-i18n="tagline">Not fast food. Just good food.</div>
+        </div>
+        <div class="nav-links">
+            <a href="index.html" data-i18n="nav-home">Home</a>
+            <a href="menu.html" data-i18n="nav-menu">Menu</a>
+            <a href="contact.html" data-i18n="nav-contact">Contact</a>
+            <button class="lang-toggle" id="langToggle" data-i18n="lang-toggle">DE</button>
+        </div>
+    </nav>
+
+    <!-- Menu Page -->
+    <div class="menu-container">
+        <h1 class="page-title" data-i18n="menu-title">OUR MENU</h1>
+        <p class="page-subtitle" data-i18n="menu-subtitle">Crafted with passion. Served with pride.</p>
+
+        <!-- Menu Tabs -->
+        <div class="menu-tabs">
+            <button class="tab-button active" onclick="showTab('signatures')" data-i18n="tab-signatures">Signature Burgers</button>
+            <button class="tab-button" onclick="showTab('chicken')" data-i18n="tab-chicken">Chicken</button>
+            <button class="tab-button" onclick="showTab('veggie')" data-i18n="tab-veggie">Veggie</button>
+            <button class="tab-button" onclick="showTab('sides')" data-i18n="tab-sides">Sides</button>
+            <button class="tab-button" onclick="showTab('desserts')" data-i18n="tab-desserts">Desserts</button>
+            <button class="tab-button" onclick="showTab('drinks')" data-i18n="tab-drinks">Drinks</button>
+        </div>
+
+        <!-- Signature Burgers -->
+        <div id="signatures" class="menu-content active">
+            <div class="section-header" data-i18n="tab-signatures">Signature Burgers</div>
+            <div class="menu-items">
+                <div class="menu-item">
+                    <div class="item-name" data-i18n="sig1-name">The Lab Classic</div>
+                    <div class="item-description" data-i18n="sig1-desc">180g premium beef, Cheddar, crisp lettuce, fresh tomato, Lab sauce</div>
+                    <div class="item-price">EUR 12.50</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name" data-i18n="sig2-name">The Smokey</div>
+                    <div class="item-description" data-i18n="sig2-desc">180g beef, crispy bacon, Gouda, jalapeños, smoky BBQ sauce</div>
+                    <div class="item-price">EUR 14.50</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name" data-i18n="sig3-name">The Truffle</div>
+                    <div class="item-description" data-i18n="sig3-desc">180g beef, truffle aioli, shiitake mushrooms, fresh arugula</div>
+                    <div class="item-price">EUR 16.50</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name" data-i18n="sig4-name">The Double Down</div>
+                    <div class="item-description" data-i18n="sig4-desc">2x180g beef patties, 2x Cheddar, for those who dare</div>
+                    <div class="item-price">EUR 17.50</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chicken -->
+        <div id="chicken" class="menu-content">
+            <div class="section-header" data-i18n="tab-chicken">Chicken</div>
+            <div class="menu-items">
+                <div class="menu-item">
+                    <div class="item-name" data-i18n="chicken1-name">Crispy Chicken</div>
+                    <div class="item-description" data-i18n="chicken1-desc">Golden fried chicken breast, sriracha mayo, tangy coleslaw</div>
+                    <div class="item-price">EUR 13.00</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name" data-i18n="chicken2-name">Nashville Hot</div>
+                    <div class="item-description" data-i18n="chicken2-desc">Spicy chicken, honey butter glaze, crispy pickles</div>
+                    <div class="item-price">EUR 13.50</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Veggie -->
+        <div id="veggie" class="menu-content">
+            <div class="section-header" data-i18n="tab-veggie">Veggie</div>
+            <div class="menu-items">
+                <div class="menu-item">
+                    <div class="item-name" data-i18n="veggie1-name">The Garden</div>
+                    <div class="item-description" data-i18n="veggie1-desc">Black bean patty, creamy avocado, sriracha mayo, fresh greens</div>
+                    <div class="item-price">EUR 12.00</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name" data-i18n="veggie2-name">The Mushroom</div>
+                    <div class="item-description" data-i18n="veggie2-desc">Grilled Portobello mushroom, goat cheese, balsamic reduction</div>
+                    <div class="item-price">EUR 12.50</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sides -->
+        <div id="sides" class="menu-content">
+            <div class="section-header" data-i18n="tab-sides">Sides</div>
+            <div class="menu-items">
+                <div class="menu-item">
+                    <div class="item-name" data-i18n="side1-name">Lab Fries</div>
+                    <div class="item-description" data-i18n="side1-desc">Crispy golden fries, hand-cut daily</div>
+                    <div class="item-price">EUR 4.00</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name" data-i18n="side2-name">Sweet Potato Fries</div>
+                    <div class="item-description" data-i18n="side2-desc">Crispy sweet potato, hint of spice</div>
+                    <div class="item-price">EUR 4.50</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name" data-i18n="side3-name">Onion Rings</div>
+                    <div class="item-description" data-i18n="side3-desc">Golden crispy onion rings, seasoned to perfection</div>
+                    <div class="item-price">EUR 4.00</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name" data-i18n="side4-name">Coleslaw</div>
+                    <div class="item-description" data-i18n="side4-desc">Fresh cabbage slaw, tangy house dressing</div>
+                    <div class="item-price">EUR 3.00</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Desserts -->
+        <div id="desserts" class="menu-content">
+            <div class="section-header" data-i18n="tab-desserts">Desserts</div>
+            <div class="menu-items">
+                <div class="menu-item">
+                    <div class="item-name" data-i18n="dessert1-name">Brownie with Ice Cream</div>
+                    <div class="item-description" data-i18n="dessert1-desc">Rich chocolate brownie, vanilla ice cream</div>
+                    <div class="item-price">EUR 6.50</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name" data-i18n="dessert2-name">Churros with Dip</div>
+                    <div class="item-description" data-i18n="dessert2-desc">Crispy churros, chocolate dipping sauce</div>
+                    <div class="item-price">EUR 5.50</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Drinks -->
+        <div id="drinks" class="menu-content">
+            <div class="section-header" data-i18n="tab-drinks">Drinks</div>
+            <div class="menu-items">
+                <div class="menu-item">
+                    <div class="item-name" data-i18n="drink1-name">Craft Beer</div>
+                    <div class="item-description" data-i18n="drink1-desc">Selection of premium craft beers on tap</div>
+                    <div class="item-price">EUR 4.50</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name" data-i18n="drink2-name">Soft Drinks</div>
+                    <div class="item-description" data-i18n="drink2-desc">Coca-Cola, Sprite, Fanta, and more</div>
+                    <div class="item-price">EUR 3.00</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name" data-i18n="drink3-name">Milkshake</div>
+                    <div class="item-description" data-i18n="drink3-desc">Vanilla, Chocolate, or Strawberry</div>
+                    <div class="item-price">EUR 6.00</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3 data-i18n="footer-location">Location</h3>
+                <p>Berger Straße 28<br>60316 Frankfurt am Main<br>Germany</p>
+            </div>
+            <div class="footer-section">
+                <h3 data-i18n="footer-contact">Contact</h3>
+                <p><a href="tel:+496912345678">+49 69 12345678</a><br>
+                <a href="mailto:info@thepattylab.de">info@thepattylab.de</a></p>
+            </div>
+            <div class="footer-section">
+                <h3 data-i18n="footer-hours">Hours</h3>
+                <p data-i18n="footer-hours-content">Mon-Thu: 11:30-22:00<br>Fri-Sat: 11:30-23:00<br>Sun: 12:00-21:00</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p data-i18n="footer-copyright">&copy; 2025 THE PATTY LAB. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/491636414197" target="_blank" class="whatsapp-btn" title="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Language translations
+        const translations = {
+            en: {
+                'tagline': 'Not fast food. Just good food.',
+                'nav-home': 'Home',
+                'nav-menu': 'Menu',
+                'nav-contact': 'Contact',
+                'lang-toggle': 'DE',
+                'menu-title': 'OUR MENU',
+                'menu-subtitle': 'Crafted with passion. Served with pride.',
+                'tab-signatures': 'Signature Burgers',
+                'tab-chicken': 'Chicken',
+                'tab-veggie': 'Veggie',
+                'tab-sides': 'Sides',
+                'tab-desserts': 'Desserts',
+                'tab-drinks': 'Drinks',
+                'sig1-name': 'The Lab Classic',
+                'sig1-desc': '180g premium beef, Cheddar, crisp lettuce, fresh tomato, Lab sauce',
+                'sig2-name': 'The Smokey',
+                'sig2-desc': '180g beef, crispy bacon, Gouda, jalapeños, smoky BBQ sauce',
+                'sig3-name': 'The Truffle',
+                'sig3-desc': '180g beef, truffle aioli, shiitake mushrooms, fresh arugula',
+                'sig4-name': 'The Double Down',
+                'sig4-desc': '2x180g beef patties, 2x Cheddar, for those who dare',
+                'chicken1-name': 'Crispy Chicken',
+                'chicken1-desc': 'Golden fried chicken breast, sriracha mayo, tangy coleslaw',
+                'chicken2-name': 'Nashville Hot',
+                'chicken2-desc': 'Spicy chicken, honey butter glaze, crispy pickles',
+                'veggie1-name': 'The Garden',
+                'veggie1-desc': 'Black bean patty, creamy avocado, sriracha mayo, fresh greens',
+                'veggie2-name': 'The Mushroom',
+                'veggie2-desc': 'Grilled Portobello mushroom, goat cheese, balsamic reduction',
+                'side1-name': 'Lab Fries',
+                'side1-desc': 'Crispy golden fries, hand-cut daily',
+                'side2-name': 'Sweet Potato Fries',
+                'side2-desc': 'Crispy sweet potato, hint of spice',
+                'side3-name': 'Onion Rings',
+                'side3-desc': 'Golden crispy onion rings, seasoned to perfection',
+                'side4-name': 'Coleslaw',
+                'side4-desc': 'Fresh cabbage slaw, tangy house dressing',
+                'dessert1-name': 'Brownie with Ice Cream',
+                'dessert1-desc': 'Rich chocolate brownie, vanilla ice cream',
+                'dessert2-name': 'Churros with Dip',
+                'dessert2-desc': 'Crispy churros, chocolate dipping sauce',
+                'drink1-name': 'Craft Beer',
+                'drink1-desc': 'Selection of premium craft beers on tap',
+                'drink2-name': 'Soft Drinks',
+                'drink2-desc': 'Coca-Cola, Sprite, Fanta, and more',
+                'drink3-name': 'Milkshake',
+                'drink3-desc': 'Vanilla, Chocolate, or Strawberry',
+                'footer-location': 'Location',
+                'footer-contact': 'Contact',
+                'footer-hours': 'Hours',
+                'footer-hours-content': 'Mon-Thu: 11:30-22:00<br>Fri-Sat: 11:30-23:00<br>Sun: 12:00-21:00',
+                'footer-copyright': '&copy; 2025 THE PATTY LAB. All rights reserved.'
+            },
+            de: {
+                'tagline': 'Kein Fast Food. Nur gutes Essen.',
+                'nav-home': 'Startseite',
+                'nav-menu': 'Menu',
+                'nav-contact': 'Kontakt',
+                'lang-toggle': 'EN',
+                'menu-title': 'UNSERE MENU',
+                'menu-subtitle': 'Mit Leidenschaft handwerklich gemacht. Mit Stolz serviert.',
+                'tab-signatures': 'Signature Burger',
+                'tab-chicken': 'Huhn',
+                'tab-veggie': 'Vegetarisch',
+                'tab-sides': 'Beilagen',
+                'tab-desserts': 'Desserts',
+                'tab-drinks': 'Getranke',
+                'sig1-name': 'The Lab Classic',
+                'sig1-desc': '180g Premium-Rindfleisch, Cheddar, knuspriger Salat, frische Tomate, Lab-Sauce',
+                'sig2-name': 'The Smokey',
+                'sig2-desc': '180g Rindfleisch, knuspiger Speck, Gouda, Jalapenos, rauchige BBQ-Sauce',
+                'sig3-name': 'The Truffle',
+                'sig3-desc': '180g Rindfleisch, Trüffel-Aioli, Shiitake-Pilze, frische Rucola',
+                'sig4-name': 'The Double Down',
+                'sig4-desc': '2x180g Rindfleisch-Patties, 2x Cheddar, fur die Mutigen',
+                'chicken1-name': 'Knuspriges Huhn',
+                'chicken1-desc': 'Goldbraun frittierte Huhnerbrust, Sriracha-Mayo, saurer Coleslaw',
+                'chicken2-name': 'Nashville Scharf',
+                'chicken2-desc': 'Scharfes Huhn, Honig-Butter-Glasur, knusprige Gurken',
+                'veggie1-name': 'Der Garten',
+                'veggie1-desc': 'Black-Bean-Patty, cremige Avocado, Sriracha-Mayo, frische Blatter',
+                'veggie2-name': 'Der Pilz',
+                'veggie2-desc': 'Gegrillter Portobello-Pilz, Ziegenkase, Balsamico-Reduktion',
+                'side1-name': 'Lab Fries',
+                'side1-desc': 'Knusprig goldene Pommes, taglich von Hand geschnitten',
+                'side2-name': 'Susskatoffel-Pommes',
+                'side2-desc': 'Knusprige Susskatoffel, Hauch von Gewurz',
+                'side3-name': 'Zwiebelringe',
+                'side3-desc': 'Golden knusprige Zwiebelringe, perfekt gewurzt',
+                'side4-name': 'Krautsalat',
+                'side4-desc': 'Frischer Krautsalat, sahnige Hausdressing',
+                'dessert1-name': 'Brownie mit Eis',
+                'dessert1-desc': 'Reichhaltiger Schokoladenbrownie, Vanilleeis',
+                'dessert2-name': 'Churros mit Dip',
+                'dessert2-desc': 'Knusprige Churros, Schokoladen-Dip',
+                'drink1-name': 'Craft Bier',
+                'drink1-desc': 'Auswahl an Premium-Craft-Bieren vom Fass',
+                'drink2-name': 'Softdrinks',
+                'drink2-desc': 'Coca-Cola, Sprite, Fanta und mehr',
+                'drink3-name': 'Milkshake',
+                'drink3-desc': 'Vanille, Schokolade oder Erdbeere',
+                'footer-location': 'Standort',
+                'footer-contact': 'Kontakt',
+                'footer-hours': 'Öffnungszeiten',
+                'footer-hours-content': 'Mo-Do: 11:30-22:00<br>Fr-Sa: 11:30-23:00<br>So: 12:00-21:00',
+                'footer-copyright': '&copy; 2025 THE PATTY LAB. Alle Rechte vorbehalten.'
+            }
+        };
+
+        let currentLanguage = localStorage.getItem('language') || 'en';
+
+        function setLanguage(lang) {
+            currentLanguage = lang;
+            localStorage.setItem('language', lang);
+            updatePageLanguage();
+            document.getElementById('langToggle').textContent = lang === 'en' ? 'DE' : 'EN';
+        }
+
+        function updatePageLanguage() {
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[currentLanguage][key]) {
+                    element.innerHTML = translations[currentLanguage][key];
+                }
+            });
+        }
+
+        document.getElementById('langToggle').addEventListener('click', () => {
+            setLanguage(currentLanguage === 'en' ? 'de' : 'en');
+        });
+
+        // Tab switching function
+        function showTab(tabName) {
+            // Hide all menu content
+            const menuContents = document.querySelectorAll('.menu-content');
+            menuContents.forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.tab-button');
+            buttons.forEach(button => {
+                button.classList.remove('active');
+            });
+
+            // Show selected content
+            document.getElementById(tabName).classList.add('active');
+
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+
+        // Initialize language on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            updatePageLanguage();
+            document.getElementById('langToggle').textContent = currentLanguage === 'en' ? 'DE' : 'EN';
+        });
+    </script>
+
+</body>
+</html>
